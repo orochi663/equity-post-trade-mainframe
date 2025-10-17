@@ -1,0 +1,126 @@
+{
+  "domain": "financial",
+  "constraints": {
+    "primary_key": [
+      "TRADE-ID"
+    ],
+    "foreign_keys": {}
+  },
+  "rules": [
+    {
+      "field": "TRADE-ID",
+      "action": "CONTEXT_VALUE",
+      "params": {
+        "key": "unique_id"
+      },
+      "comment": "Unique trade ID"
+    },
+    {
+      "field": "TRADE-DATE",
+      "action": "CONTEXT_VALUE",
+      "params": {
+        "key": "current_date"
+      },
+      "comment": "Trade date"
+    },
+    {
+      "field": "TRADE-TIME",
+      "action": "TIME",
+      "params": {
+        "format": "HHMMSS"
+      },
+      "comment": "Trade time"
+    },
+    {
+      "field": "SETTLE-DATE",
+      "action": "CONTEXT_VALUE",
+      "params": {
+        "key": "settlement_date"
+      },
+      "comment": "Settlement date"
+    },
+    {
+      "field": "ACCOUNT-ID",
+      "action": "CONTEXT_VALUE",
+      "params": {
+        "key": "account_id"
+      },
+      "comment": "Account ID"
+    },
+    {
+      "field": "SYMBOL",
+      "action": "FAKER",
+      "params": {
+        "method": "company"
+      },
+      "comment": "Stock symbol"
+    },
+    {
+      "field": "SIDE",
+      "action": "CHOICE",
+      "params": {
+        "values": [
+          "B",
+          "S"
+        ]
+      },
+      "comment": "Buy or Sell"
+    },
+    {
+      "field": "QUANTITY",
+      "action": "RANGE_INT",
+      "params": {
+        "min": 100,
+        "max": 10000
+      },
+      "comment": "Quantity of shares"
+    },
+    {
+      "field": "PRICE",
+      "action": "RANGE_FLOAT",
+      "params": {
+        "min": 10.0,
+        "max": 500.0
+      },
+      "comment": "Trade price"
+    },
+    {
+      "field": "GROSS-AMOUNT",
+      "action": "RANGE_FLOAT",
+      "params": {
+        "min": -500000.0,
+        "max": 500000.0
+      },
+      "comment": "Gross amount"
+    },
+    {
+      "field": "CURRENCY",
+      "action": "CHOICE",
+      "params": {
+        "values": [
+          "USD",
+          "EUR",
+          "GBP"
+        ]
+      },
+      "comment": "Currency"
+    },
+    {
+      "field": "VENUE",
+      "action": "FAKER",
+      "params": {
+        "method": "lexify",
+        "text": "????"
+      },
+      "comment": "Trading venue"
+    },
+    {
+      "field": "EXEC-ID",
+      "action": "CONTEXT_VALUE",
+      "params": {
+        "key": "unique_id"
+      },
+      "comment": "Execution ID"
+    }
+  ]
+}

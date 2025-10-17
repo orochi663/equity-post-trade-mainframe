@@ -1,0 +1,131 @@
+{
+  "domain": "financial",
+  "constraints": {
+    "primary_key": [
+      "ACCOUNT-ID",
+      "SYMBOL",
+      "TRADE-DATE"
+    ],
+    "foreign_keys": {
+      "ACCOUNT-ID": "TRADE.ACCOUNT-ID",
+      "SYMBOL": "TRADE.SYMBOL",
+      "TRADE-DATE": "TRADE.TRADE-DATE"
+    }
+  },
+  "rules": [
+    {
+      "field": "ACCOUNT-ID",
+      "action": "CONTEXT_VALUE",
+      "params": {
+        "key": "account_id"
+      },
+      "comment": "Account ID"
+    },
+    {
+      "field": "SYMBOL",
+      "action": "CONTEXT_VALUE",
+      "params": {
+        "key": "symbol"
+      },
+      "comment": "Stock symbol"
+    },
+    {
+      "field": "TRADE-DATE",
+      "action": "CONTEXT_VALUE",
+      "params": {
+        "key": "trade_date"
+      },
+      "comment": "Trade date"
+    },
+    {
+      "field": "BUY-QTY",
+      "action": "RANGE_INT",
+      "params": {
+        "min": 0,
+        "max": 10000
+      },
+      "comment": "Buy quantity"
+    },
+    {
+      "field": "SELL-QTY",
+      "action": "RANGE_INT",
+      "params": {
+        "min": 0,
+        "max": 10000
+      },
+      "comment": "Sell quantity"
+    },
+    {
+      "field": "BUY-CASH",
+      "action": "RANGE_FLOAT",
+      "params": {
+        "min": -500000.0,
+        "max": 0.0
+      },
+      "comment": "Buy cash amount (negative)"
+    },
+    {
+      "field": "SELL-CASH",
+      "action": "RANGE_FLOAT",
+      "params": {
+        "min": 0.0,
+        "max": 500000.0
+      },
+      "comment": "Sell cash amount (positive)"
+    },
+    {
+      "field": "GROSS-CASH",
+      "action": "RANGE_FLOAT",
+      "params": {
+        "min": -500000.0,
+        "max": 500000.0
+      },
+      "comment": "Gross cash amount"
+    },
+    {
+      "field": "FEES",
+      "action": "RANGE_FLOAT",
+      "params": {
+        "min": 0.0,
+        "max": 1000.0
+      },
+      "comment": "Fees"
+    },
+    {
+      "field": "TAXES",
+      "action": "RANGE_FLOAT",
+      "params": {
+        "min": 0.0,
+        "max": 10000.0
+      },
+      "comment": "Taxes"
+    },
+    {
+      "field": "CLEARING-FEE",
+      "action": "RANGE_FLOAT",
+      "params": {
+        "min": 0.0,
+        "max": 500.0
+      },
+      "comment": "Clearing fee"
+    },
+    {
+      "field": "NET-CASH",
+      "action": "RANGE_FLOAT",
+      "params": {
+        "min": -600000.0,
+        "max": 600000.0
+      },
+      "comment": "Net cash amount"
+    },
+    {
+      "field": "NET-QTY",
+      "action": "RANGE_INT",
+      "params": {
+        "min": -10000,
+        "max": 10000
+      },
+      "comment": "Net quantity"
+    }
+  ]
+}

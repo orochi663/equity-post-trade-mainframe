@@ -1,0 +1,93 @@
+{
+  "domain": "financial",
+  "constraints": {
+    "primary_key": [
+      "ACCOUNT-ID",
+      "SYMBOL",
+      "SETTLE-DATE",
+      "ACTION"
+    ],
+    "foreign_keys": {
+      "ACCOUNT-ID": "TRADE.ACCOUNT-ID",
+      "SYMBOL": "TRADE.SYMBOL"
+    }
+  },
+  "rules": [
+    {
+      "field": "ACCOUNT-ID",
+      "action": "CONTEXT_VALUE",
+      "params": {
+        "key": "account_id"
+      },
+      "comment": "Account ID"
+    },
+    {
+      "field": "SYMBOL",
+      "action": "CONTEXT_VALUE",
+      "params": {
+        "key": "symbol"
+      },
+      "comment": "Stock symbol"
+    },
+    {
+      "field": "SETTLE-DATE",
+      "action": "CONTEXT_VALUE",
+      "params": {
+        "key": "settlement_date"
+      },
+      "comment": "Settlement date"
+    },
+    {
+      "field": "ACTION",
+      "action": "CHOICE",
+      "params": {
+        "values": [
+          "RECEIVE",
+          "DELIVER"
+        ]
+      },
+      "comment": "Clearing action"
+    },
+    {
+      "field": "QTY",
+      "action": "RANGE_INT",
+      "params": {
+        "min": 100,
+        "max": 10000
+      },
+      "comment": "Quantity of shares"
+    },
+    {
+      "field": "CASH-DIRECTION",
+      "action": "CHOICE",
+      "params": {
+        "values": [
+          "PAY",
+          "RECEIVE"
+        ]
+      },
+      "comment": "Cash direction"
+    },
+    {
+      "field": "CASH-AMOUNT",
+      "action": "RANGE_FLOAT",
+      "params": {
+        "min": 1000.0,
+        "max": 500000.0
+      },
+      "comment": "Cash amount"
+    },
+    {
+      "field": "CURRENCY",
+      "action": "CHOICE",
+      "params": {
+        "values": [
+          "USD",
+          "EUR",
+          "GBP"
+        ]
+      },
+      "comment": "Currency"
+    }
+  ]
+}

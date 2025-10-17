@@ -1,0 +1,37 @@
+{
+  "domain": "financial",
+  "constraints": {
+    "primary_key": [
+      "ACCOUNT-ID",
+      "SYMBOL",
+      "TRADE-DATE"
+    ],
+    "foreign_keys": {}
+  },
+  "rules": [
+    {
+      "field": "ACCOUNT-ID",
+      "action": "CONTEXT_VALUE",
+      "params": {
+        "key": "account_id"
+      },
+      "comment": "Account ID"
+    },
+    {
+      "field": "SYMBOL",
+      "action": "CONTEXT_VALUE",
+      "params": {
+        "key": "symbol"
+      },
+      "comment": "Stock symbol"
+    },
+    {
+      "field": "TRADE-DATE",
+      "action": "CONTEXT_VALUE",
+      "params": {
+        "key": "trade_date"
+      },
+      "comment": "Trade date"
+    }
+  ]
+}

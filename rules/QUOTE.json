@@ -1,0 +1,73 @@
+{
+  "domain": "financial",
+  "constraints": {
+    "primary_key": [
+      "SYMBOL",
+      "QUOTE-DATE",
+      "QUOTE-TIME"
+    ],
+    "foreign_keys": {}
+  },
+  "rules": [
+    {
+      "field": "SYMBOL",
+      "action": "FAKER",
+      "params": {
+        "method": "company"
+      },
+      "comment": "Stock symbol"
+    },
+    {
+      "field": "QUOTE-DATE",
+      "action": "CONTEXT_VALUE",
+      "params": {
+        "key": "current_date"
+      },
+      "comment": "Quote date"
+    },
+    {
+      "field": "QUOTE-TIME",
+      "action": "TIME",
+      "params": {
+        "format": "HHMMSS"
+      },
+      "comment": "Quote time"
+    },
+    {
+      "field": "BID",
+      "action": "RANGE_FLOAT",
+      "params": {
+        "min": 10.0,
+        "max": 500.0
+      },
+      "comment": "Bid price"
+    },
+    {
+      "field": "ASK",
+      "action": "RANGE_FLOAT",
+      "params": {
+        "min": 10.0,
+        "max": 500.0
+      },
+      "comment": "Ask price"
+    },
+    {
+      "field": "LAST",
+      "action": "RANGE_FLOAT",
+      "params": {
+        "min": 10.0,
+        "max": 500.0
+      },
+      "comment": "Last trade price"
+    },
+    {
+      "field": "SIZE",
+      "action": "RANGE_INT",
+      "params": {
+        "min": 100,
+        "max": 10000
+      },
+      "comment": "Quote size"
+    }
+  ]
+}

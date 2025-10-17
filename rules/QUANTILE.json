@@ -1,0 +1,77 @@
+{
+  "domain": "financial",
+  "constraints": {
+    "primary_key": [
+      "ACCOUNT-ID",
+      "SYMBOL",
+      "TRADE-DATE"
+    ],
+    "foreign_keys": {
+      "ACCOUNT-ID": "TRADE.ACCOUNT-ID",
+      "SYMBOL": "TRADE.SYMBOL",
+      "TRADE-DATE": "TRADE.TRADE-DATE"
+    }
+  },
+  "rules": [
+    {
+      "field": "ACCOUNT-ID",
+      "action": "CONTEXT_VALUE",
+      "params": {
+        "key": "account_id"
+      },
+      "comment": "Account ID"
+    },
+    {
+      "field": "SYMBOL",
+      "action": "CONTEXT_VALUE",
+      "params": {
+        "key": "symbol"
+      },
+      "comment": "Stock symbol"
+    },
+    {
+      "field": "TRADE-DATE",
+      "action": "CONTEXT_VALUE",
+      "params": {
+        "key": "trade_date"
+      },
+      "comment": "Trade date"
+    },
+    {
+      "field": "P50-BPS",
+      "action": "RANGE_FLOAT",
+      "params": {
+        "min": -50.0,
+        "max": 50.0
+      },
+      "comment": "50th percentile basis points"
+    },
+    {
+      "field": "P95-BPS",
+      "action": "RANGE_FLOAT",
+      "params": {
+        "min": -100.0,
+        "max": 100.0
+      },
+      "comment": "95th percentile basis points"
+    },
+    {
+      "field": "P99-BPS",
+      "action": "RANGE_FLOAT",
+      "params": {
+        "min": -200.0,
+        "max": 200.0
+      },
+      "comment": "99th percentile basis points"
+    },
+    {
+      "field": "SAMPLE-COUNT",
+      "action": "RANGE_INT",
+      "params": {
+        "min": 10,
+        "max": 1000
+      },
+      "comment": "Sample count"
+    }
+  ]
+}

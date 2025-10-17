@@ -1,0 +1,91 @@
+{
+  "domain": "financial",
+  "constraints": {
+    "primary_key": [
+      "SYMBOL",
+      "BAR-DATE",
+      "BAR-MINUTE"
+    ],
+    "foreign_keys": {}
+  },
+  "rules": [
+    {
+      "field": "SYMBOL",
+      "action": "FAKER",
+      "params": {
+        "method": "company"
+      },
+      "comment": "Stock symbol"
+    },
+    {
+      "field": "BAR-DATE",
+      "action": "CONTEXT_VALUE",
+      "params": {
+        "key": "current_date"
+      },
+      "comment": "Date of the bar"
+    },
+    {
+      "field": "BAR-MINUTE",
+      "action": "TIME",
+      "params": {
+        "format": "HHMM"
+      },
+      "comment": "Minute of the bar"
+    },
+    {
+      "field": "OPEN",
+      "action": "RANGE_FLOAT",
+      "params": {
+        "min": 10.0,
+        "max": 500.0
+      },
+      "comment": "Opening price"
+    },
+    {
+      "field": "HIGH",
+      "action": "RANGE_FLOAT",
+      "params": {
+        "min": 10.0,
+        "max": 500.0
+      },
+      "comment": "Highest price"
+    },
+    {
+      "field": "LOW",
+      "action": "RANGE_FLOAT",
+      "params": {
+        "min": 10.0,
+        "max": 500.0
+      },
+      "comment": "Lowest price"
+    },
+    {
+      "field": "CLOSE",
+      "action": "RANGE_FLOAT",
+      "params": {
+        "min": 10.0,
+        "max": 500.0
+      },
+      "comment": "Closing price"
+    },
+    {
+      "field": "VWAP",
+      "action": "RANGE_FLOAT",
+      "params": {
+        "min": 10.0,
+        "max": 500.0
+      },
+      "comment": "Volume Weighted Average Price"
+    },
+    {
+      "field": "VOLUME",
+      "action": "RANGE_INT",
+      "params": {
+        "min": 100,
+        "max": 1000000
+      },
+      "comment": "Trading volume"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "domain": "financial",
+  "constraints": {
+    "primary_key": [
+      "ACCOUNT-ID",
+      "SYMBOL",
+      "TRADE-DATE",
+      "TRADE-MINUTE"
+    ],
+    "foreign_keys": {
+      "ACCOUNT-ID": "TRADE.ACCOUNT-ID",
+      "SYMBOL": "TRADE.SYMBOL",
+      "TRADE-DATE": "TRADE.TRADE-DATE"
+    }
+  },
+  "rules": [
+    {
+      "field": "ACCOUNT-ID",
+      "action": "CONTEXT_VALUE",
+      "params": {
+        "key": "account_id"
+      },
+      "comment": "Account ID"
+    },
+    {
+      "field": "SYMBOL",
+      "action": "CONTEXT_VALUE",
+      "params": {
+        "key": "symbol"
+      },
+      "comment": "Stock symbol"
+    },
+    {
+      "field": "TRADE-DATE",
+      "action": "CONTEXT_VALUE",
+      "params": {
+        "key": "trade_date"
+      },
+      "comment": "Trade date"
+    },
+    {
+      "field": "TRADE-MINUTE",
+      "action": "TIME",
+      "params": {
+        "format": "HHMM"
+      },
+      "comment": "Trade minute"
+    },
+    {
+      "field": "FILL-PRICE",
+      "action": "RANGE_FLOAT",
+      "params": {
+        "min": 10.0,
+        "max": 500.0
+      },
+      "comment": "Fill price"
+    },
+    {
+      "field": "MID-PRICE",
+      "action": "RANGE_FLOAT",
+      "params": {
+        "min": 10.0,
+        "max": 500.0
+      },
+      "comment": "Mid price"
+    },
+    {
+      "field": "SLIPPAGE-BPS",
+      "action": "RANGE_FLOAT",
+      "params": {
+        "min": -20.0,
+        "max": 20.0
+      },
+      "comment": "Slippage in basis points"
+    }
+  ]
+}

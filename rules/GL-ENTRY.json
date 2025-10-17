@@ -1,0 +1,85 @@
+{
+  "domain": "financial",
+  "constraints": {
+    "primary_key": [
+      "GL-DATE",
+      "ACCOUNT-CODE"
+    ],
+    "foreign_keys": {
+      "REF-ACCOUNT": "TRADE.ACCOUNT-ID",
+      "REF-SYMBOL": "TRADE.SYMBOL"
+    }
+  },
+  "rules": [
+    {
+      "field": "GL-DATE",
+      "action": "CONTEXT_VALUE",
+      "params": {
+        "key": "current_date"
+      },
+      "comment": "General Ledger date"
+    },
+    {
+      "field": "ACCOUNT-CODE",
+      "action": "FAKER",
+      "params": {
+        "method": "bban"
+      },
+      "comment": "Account code"
+    },
+    {
+      "field": "DEBIT-AMT",
+      "action": "RANGE_FLOAT",
+      "params": {
+        "min": 0.0,
+        "max": 100000.0
+      },
+      "comment": "Debit amount"
+    },
+    {
+      "field": "CREDIT-AMT",
+      "action": "RANGE_FLOAT",
+      "params": {
+        "min": 0.0,
+        "max": 100000.0
+      },
+      "comment": "Credit amount"
+    },
+    {
+      "field": "CURRENCY",
+      "action": "CHOICE",
+      "params": {
+        "values": [
+          "USD",
+          "EUR",
+          "GBP"
+        ]
+      },
+      "comment": "Currency"
+    },
+    {
+      "field": "REF-ACCOUNT",
+      "action": "CONTEXT_VALUE",
+      "params": {
+        "key": "account_id"
+      },
+      "comment": "Reference account"
+    },
+    {
+      "field": "REF-SYMBOL",
+      "action": "CONTEXT_VALUE",
+      "params": {
+        "key": "symbol"
+      },
+      "comment": "Reference symbol"
+    },
+    {
+      "field": "REF-DESC",
+      "action": "FAKER",
+      "params": {
+        "method": "sentence"
+      },
+      "comment": "Reference description"
+    }
+  ]
+}
